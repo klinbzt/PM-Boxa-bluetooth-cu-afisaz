@@ -84,6 +84,20 @@ void oled_data(uint8_t data) {
     i2c_stop();
 }
 
+void oled_begin_data(void) {
+    i2c_start();
+    i2c_write(0x3C << 1);
+    i2c_write(0x40);
+}
+
+void oled_write_data(uint8_t data) {
+    i2c_write(data);
+}
+
+void oled_end_data(void) {
+    i2c_stop();
+}
+
 void oled_init() {
     _delay_ms(100);
     oled_cmd(0xAE);
@@ -109,9 +123,11 @@ void oled_clear() {
         oled_cmd(0xB0 + page);
         oled_cmd(0x00);
         oled_cmd(0x10);
+        oled_begin_data();
         for (uint8_t col = 0; col < 128; col++) {
-            oled_data(0x00);
+            oled_write_data(0x00);
         }
+        oled_end_data();
     }
 }
 
