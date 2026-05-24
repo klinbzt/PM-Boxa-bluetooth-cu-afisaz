@@ -28,8 +28,11 @@ extern "C" {
 
 void buttons_init(void);
 
-// Trebuie apelata periodic (~5 ms). Returneaza bitmask cu butoanele al caror
-// front coborator (apasare) tocmai a fost confirmat dupa debounce.
+// Apelata periodic din ISR-ul timerului (~5 ms). Ruleaza debounce-ul si
+// acumuleaza intern bitii edge-urilor confirmate.
+void buttons_tick(void);
+
+// Consuma atomic edge-urile acumulate de la ultimul apel.
 uint8_t buttons_read_edges(void);
 
 #ifdef __cplusplus
